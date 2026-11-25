@@ -29,10 +29,11 @@ protected:
     enum {
         WasherSpeedsNum = 4
     };
-
     typedef struct {
         uint8_t state;
         int8_t presetSpeeds[WasherSpeedsNum];
+        uint8_t pad;
+        int16_t offset[16];
     } InfoStruct_t;
 
     enum CurrentRanges {
@@ -130,6 +131,7 @@ protected:
 
     void initializeDevice() override;
     bool checkProtocolValidity(std::string &message) override;
+    ErrorCodes_t updateVoltageOffsetCompensations(std::vector <Measurement_t> &offsets) override;
 
     /*! Device specific controls */
     void updateWasherStatus();

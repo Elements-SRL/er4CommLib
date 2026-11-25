@@ -3733,7 +3733,9 @@ void MessageDispatcher::storeDataFrames(unsigned int framesNum) {
         infoValue = *(readDataBuffer+bufferReadOffset);
         bufferReadOffset = (bufferReadOffset+1)&FTD_RX_BUFFER_MASK;
 
-        infoStructPtr[infoIndex] = infoValue;
+        if (infoIndex < infoStructSize) {
+            infoStructPtr[infoIndex] = infoValue;
+        }
 
         /*! Get current and voltage data */
         for (int packetIdx = 0; packetIdx < packetsPerFrame; packetIdx++) {

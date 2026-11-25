@@ -149,6 +149,10 @@ MessageDispatcher_e16n_EL08b_FWV02::MessageDispatcher_e16n_EL08b_FWV02(string di
     integrationStepArray[SamplingRate100kHz].prefix = UnitPfxMicro;
     integrationStepArray[SamplingRate100kHz].unit = "s";
 
+    voltageOffsetCompensationGain.value = 62.5e-3;
+    voltageOffsetCompensationGain.prefix = UnitPfxMilli;
+    voltageOffsetCompensationGain.unit = "V";
+
     /*! Oversampling ratios */
     oversamplingImplemented = false;
     oversamplingRatiosNum = OversamplingRatiosNum;
@@ -1268,6 +1272,13 @@ bool MessageDispatcher_e16n_EL08b_FWV02::checkProtocolValidity(string &message) 
         break;
     }
     return validFlag;
+}
+
+ErrorCodes_t MessageDispatcher_e16n_EL08b_FWV02::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    for (int idx = 0; idx < currentChannelsNum; idx++) {
+        offsets[idx] = voltageOffsetCompensationGain*(double)(infoStruct.offset[idx]);
+    }
+    return Success;
 }
 
 void MessageDispatcher_e16n_EL08b_FWV02::updateWasherStatus() {

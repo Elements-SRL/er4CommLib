@@ -34,6 +34,7 @@
 #include "messagedispatcher_e16hc.h"
 #include "messagedispatcher_e16hc_cdb.h"
 #include "messagedispatcher_e16hc_cdb_fwv02.h"
+#include "messagedispatcher_e16hc_cdb_fwv03.h"
 #include "messagedispatcher_e16eth.h"
 #include "messagedispatcher_el03ce_char.h"
 #include "messagedispatcher_el06b.h"
@@ -153,6 +154,7 @@ static const vector <vector <uint32_t>> deviceTupleMapping = {
     {DeviceVersionPrototype, DeviceSubversionProtoE1E4nBased, 10, DeviceE1E4nBased},                                //  254,  1, 10 : e4n with only one channel
     {DeviceVersionPrototype, DeviceSubversionProtoE16HcCdb, 1, DeviceE16HCCdb},                                     //  254,  4,  1 : e16HC for CDB
     {DeviceVersionPrototype, DeviceSubversionProtoE16HcCdb, 2, DeviceE16HCCdb_FW02},                                //  254,  4,  2 : e16HC for CDB
+    {DeviceVersionPrototype, DeviceSubversionProtoE16HcCdb, 3, DeviceE16HCCdb_FW03},                                //  254,  4,  3 : e16HC for CDB
     {DeviceVersionPrototype, DeviceSubversionProtoE2HCExtAdc, 1, DeviceE2HCExtAdc},                                 //  254, 14,  1 : e2HC with external ADC
     {DeviceVersionPrototype, DeviceSubversionProtoE2HCExtAdc, 129, DeviceE2HCExtAdc},                               //  254, 14,129 : e2HC with external ADC
     {DeviceVersionPrototype, DeviceSubversionProtoE2HCIntAdc, 1, DeviceE2HCIntAdc_V01},                             //  254, 15,  1 : e2HC with internal (delta-sigma) ADC
@@ -580,6 +582,10 @@ ErrorCodes_t MessageDispatcher::connectDevice(std::string deviceId, MessageDispa
 
     case DeviceE16HCCdb_FW02:
         messageDispatcher = new MessageDispatcher_e16HC_CDB_PCBV01_FWV02(deviceId);
+        break;
+
+    case DeviceE16HCCdb_FW03:
+        messageDispatcher = new MessageDispatcher_e16HC_CDB_PCBV01_FWV03(deviceId);
         break;
 
     case DeviceE2HCIntAdc_V01:

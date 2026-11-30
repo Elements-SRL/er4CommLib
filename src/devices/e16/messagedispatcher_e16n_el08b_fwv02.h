@@ -66,7 +66,7 @@ protected:
     };
 
     enum VoltageStimulusLpfs {
-        VoltageStimulusLpf3Hz,
+        VoltageStimulusLpf53Hz,
         VoltageStimulusLpf1kHz,
         VoltageStimulusLpf5kHz,
         VoltageStimulusLpf20kHz,
@@ -131,6 +131,7 @@ protected:
 
     void initializeDevice() override;
     bool checkProtocolValidity(std::string &message) override;
+    void remapProtocolParameters() override;
     ErrorCodes_t updateVoltageOffsetCompensations(std::vector <Measurement_t> &offsets) override;
 
     /*! Device specific controls */

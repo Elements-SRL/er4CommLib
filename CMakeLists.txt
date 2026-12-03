@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(er4commlib
-    VERSION 1.26.0
+    VERSION 1.26.1
     LANGUAGES CXX
 )
 

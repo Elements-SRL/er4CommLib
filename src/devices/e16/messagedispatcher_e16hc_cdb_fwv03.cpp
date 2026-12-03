@@ -650,7 +650,7 @@ MessageDispatcher_e16HC_CDB_PCBV01_FWV03::MessageDispatcher_e16HC_CDB_PCBV01_FWV
     customDoublesNames[CustomDoubleDacExtSquareN] = "Square pulses";
     customDoublesNames[CustomDoubleDacExtRampVInit] = "Ramp start voltage";
     customDoublesNames[CustomDoubleDacExtRampVFinal] = "Ramp end voltage";
-    customDoublesNames[CustomDoubleDacExtRampT] = "Ramp end voltage";
+    customDoublesNames[CustomDoubleDacExtRampT] = "Ramp duration";
     customDoublesNames[CustomDoubleDacExtRampVThreshold] = "Minimum fabrication voltage";
     customDoublesNames[CustomDoubleDacExtRampIThreshold] = "Fabrication current jump";
     customDoublesRanges.resize(customDoublesNum);
@@ -672,13 +672,13 @@ MessageDispatcher_e16HC_CDB_PCBV01_FWV03::MessageDispatcher_e16HC_CDB_PCBV01_FWV
     customDoublesDefault[CustomDoubleDacExtConstV] = 0.0;
     customDoublesDefault[CustomDoubleDacExtSquareVHigh] = 100.0;
     customDoublesDefault[CustomDoubleDacExtSquareVLow] = -100.0;
-    customDoublesDefault[CustomDoubleDacExtSquareT] = 100.0;
-    customDoublesDefault[CustomDoubleDacExtSquareN] = 5;
+    customDoublesDefault[CustomDoubleDacExtSquareT] = 4000.0;
+    customDoublesDefault[CustomDoubleDacExtSquareN] = 10;
     customDoublesDefault[CustomDoubleDacExtRampVInit] = 0.0;
-    customDoublesDefault[CustomDoubleDacExtRampVFinal] = 1000.0;
-    customDoublesDefault[CustomDoubleDacExtRampT] = 1.0;
+    customDoublesDefault[CustomDoubleDacExtRampVFinal] = 15000.0;
+    customDoublesDefault[CustomDoubleDacExtRampT] = 240.0;
     customDoublesDefault[CustomDoubleDacExtRampVThreshold] = 7000.0;
-    customDoublesDefault[CustomDoubleDacExtRampIThreshold] = 3.0;
+    customDoublesDefault[CustomDoubleDacExtRampIThreshold] = 10.0;
 
     /**********\
      * Coders *
@@ -1253,6 +1253,11 @@ void MessageDispatcher_e16HC_CDB_PCBV01_FWV03::initializeDevice() {
     this->digitalOffsetCompensation(currentChannelsNum, false);
     this->switchChannelOn(currentChannelsNum, true, false);
 
+    this->resetDevice();
+    std::this_thread::sleep_for(std::chrono::milliseconds(10));
+
+    this->setCustomOption(CustomOptionDacExtProtocol, 0, false);
+    this->setCustomDouble(CustomDoubleDacExtConstV, 0.0, false);
     this->setCustomTrigger(CustomTriggerDacExtProtocolStart);
 
     MessageDispatcher::initializeDevice();

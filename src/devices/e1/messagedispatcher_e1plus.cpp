@@ -836,6 +836,7 @@ MessageDispatcher_e1Plus_EL03f_FWV03::~MessageDispatcher_e1Plus_EL03f_FWV03() {
 }
 
 ErrorCodes_t MessageDispatcher_e1Plus_EL03f_FWV03::updateVoltageOffsetCompensations(std::vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     offsets[0] = voltageOffsetCompensationGain*(double)(infoStruct.offset);
     return Success;
 }

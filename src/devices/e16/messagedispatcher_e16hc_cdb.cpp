@@ -1303,6 +1303,7 @@ bool MessageDispatcher_e16HC_CDB_PCBV01_V01::checkProtocolValidity(string &messa
 }
 
 ErrorCodes_t MessageDispatcher_e16HC_CDB_PCBV01_V01::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     for (int idx = 0; idx < currentChannelsNum; idx++) {
         offsets[idx] = voltageOffsetCompensationGain*(double)(infoStruct.offset[idx]);
     }

@@ -1052,6 +1052,7 @@ bool MessageDispatcher_e1HC_Gen2_EL09a_PCBV01::checkProtocolValidity(string &mes
 }
 
 ErrorCodes_t MessageDispatcher_e1HC_Gen2_EL09a_PCBV01::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     offsets[0] = voltageOffsetCompensationGain*(double)(infoStruct.offset);
     return Success;
 }

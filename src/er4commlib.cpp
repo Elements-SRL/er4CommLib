@@ -1588,13 +1588,9 @@ ErrorCodes_t getVoltageOffsetCompensations(
 
     std::vector <Measurement_t> tempOffsets(currentChannelsNum);
 
-    int c = 0;
     for (auto md : msgDisps) {
         ret = md->updateVoltageOffsetCompensations(tempOffsets);
-        for (unsigned int idx = 0; idx < currentChannelsNum; idx++) {
-            offsets[c+idx] = tempOffsets[idx];
-        }
-        c += currentChannelsNum;
+        offsets.insert(offsets.end(), tempOffsets.begin(), tempOffsets.end());
     }
 
     return ret;

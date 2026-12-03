@@ -1312,6 +1312,7 @@ void MessageDispatcher_e16n_EL08b_FWV02::remapProtocolParameters() {
 }
 
 ErrorCodes_t MessageDispatcher_e16n_EL08b_FWV02::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     for (int idx = 0; idx < currentChannelsNum; idx++) {
         offsets[idx] = voltageOffsetCompensationGain*(double)(infoStruct.offset[idx]);
     }

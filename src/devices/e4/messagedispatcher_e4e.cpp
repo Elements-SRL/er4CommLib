@@ -1093,6 +1093,7 @@ void MessageDispatcher_e4e_V01::setFerdParameters() {
 }
 
 ErrorCodes_t MessageDispatcher_e4e_V01::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     for (int idx = 0; idx < currentChannelsNum; idx++) {
         offsets[idx] = voltageOffsetCompensationGain*(double)(infoStruct.offset[idx]);
     }
@@ -2265,6 +2266,7 @@ void MessageDispatcher_e4e_trigger_V01::setFerdParameters() {
 }
 
 ErrorCodes_t MessageDispatcher_e4e_trigger_V01::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     for (int idx = 0; idx < currentChannelsNum; idx++) {
         offsets[idx] = voltageOffsetCompensationGain*(double)(infoStruct.offset[idx]);
     }

@@ -1174,6 +1174,7 @@ void MessageDispatcher_e1Light_Gen2_EL03c_PCBULNV067_FWV03::setFerdParameters() 
 }
 
 ErrorCodes_t MessageDispatcher_e1Light_Gen2_EL03c_PCBULNV067_FWV03::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     offsets[0] = voltageOffsetCompensationGain*(double)(infoStruct.offset);
     return Success;
 }

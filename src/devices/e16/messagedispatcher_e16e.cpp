@@ -1173,6 +1173,7 @@ void MessageDispatcher_e16e_Artix7_PCBV01_V01::setFerdParameters() {
 }
 
 ErrorCodes_t MessageDispatcher_e16e_Artix7_PCBV01_V01::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     for (int idx = 0; idx < currentChannelsNum; idx++) {
         offsets[idx] = voltageOffsetCompensationGain*(double)(infoStruct.offset[idx]);
     }
@@ -2469,6 +2470,7 @@ void MessageDispatcher_e16e_Artix7_PCBV01_fwV01::setFerdParameters() {
 }
 
 ErrorCodes_t MessageDispatcher_e16e_Artix7_PCBV01_fwV01::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     for (int idx = 0; idx < currentChannelsNum; idx++) {
         offsets[idx] = voltageOffsetCompensationGain*(double)(infoStruct.offset[idx]);
     }

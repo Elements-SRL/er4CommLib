@@ -1099,6 +1099,7 @@ void MessageDispatcher_e1ULN_Gen2_EL03c_PCBV06::setFerdParameters() {
 }
 
 ErrorCodes_t MessageDispatcher_e1ULN_Gen2_EL03c_PCBV06::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     offsets[0] = voltageOffsetCompensationGain*(double)(infoStruct.offset);
     return Success;
 }

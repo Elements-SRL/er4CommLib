@@ -1221,6 +1221,7 @@ void MessageDispatcher_eNPR_EL03c_PCBV03_FWV09::setFerdParameters() {
 }
 
 ErrorCodes_t MessageDispatcher_eNPR_EL03c_PCBV03_FWV09::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     offsets[0] = voltageOffsetCompensationGain*(double)(infoStruct.offset);
     return Success;
 }

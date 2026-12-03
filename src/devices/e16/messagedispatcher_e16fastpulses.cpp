@@ -1539,6 +1539,7 @@ void MessageDispatcher_e16FastPulses_V02::setFerdParameters() {
 }
 
 ErrorCodes_t MessageDispatcher_e16FastPulses_V02::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     for (int idx = 0; idx < currentChannelsNum; idx++) {
         offsets[idx] = voltageOffsetCompensationGain*(double)(infoStruct.offset[idx]);
     }
@@ -3105,6 +3106,7 @@ void MessageDispatcher_e16FastPulses_V01::setFerdParameters() {
 }
 
 ErrorCodes_t MessageDispatcher_e16FastPulses_V01::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     for (int idx = 0; idx < currentChannelsNum; idx++) {
         offsets[idx] = voltageOffsetCompensationGain*(double)(infoStruct.offset[idx]);
     }

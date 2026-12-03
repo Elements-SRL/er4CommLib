@@ -1094,6 +1094,7 @@ bool MessageDispatcher_eNPR_HC_EL06g_PCBV01_FWV01::checkProtocolValidity(string 
 }
 
 ErrorCodes_t MessageDispatcher_eNPR_HC_EL06g_PCBV01_FWV01::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     offsets[0] = voltageOffsetCompensationGain*(double)(infoStruct.offset);
     return Success;
 }

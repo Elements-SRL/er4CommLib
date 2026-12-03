@@ -1245,6 +1245,7 @@ bool MessageDispatcher_e16HC_PCBV01_EL06f_V01::checkProtocolValidity(string &mes
 }
 
 ErrorCodes_t MessageDispatcher_e16HC_PCBV01_EL06f_V01::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     for (int idx = 0; idx < currentChannelsNum; idx++) {
         offsets[idx] = voltageOffsetCompensationGain*(double)(infoStruct.offset[idx]);
     }
@@ -2499,6 +2500,7 @@ bool MessageDispatcher_e16HC_PCBV01_V01::checkProtocolValidity(string &message) 
 }
 
 ErrorCodes_t MessageDispatcher_e16HC_PCBV01_V01::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     for (int idx = 0; idx < currentChannelsNum; idx++) {
         offsets[idx] = voltageOffsetCompensationGain*(double)(infoStruct.offset[idx]);
     }
@@ -3728,6 +3730,7 @@ bool MessageDispatcher_e16HC_PCBV00_V03::checkProtocolValidity(string &message) 
 }
 
 ErrorCodes_t MessageDispatcher_e16HC_PCBV00_V03::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     for (int idx = 0; idx < currentChannelsNum; idx++) {
         offsets[idx] = voltageOffsetCompensationGain*(double)(infoStruct.offset[idx]);
     }

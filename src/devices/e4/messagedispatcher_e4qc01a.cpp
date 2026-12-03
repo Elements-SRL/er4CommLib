@@ -1088,6 +1088,7 @@ bool MessageDispatcher_e4qc01a_V01::checkProtocolValidity(string &message) {
 }
 
 ErrorCodes_t MessageDispatcher_e4qc01a_V01::updateVoltageOffsetCompensations(vector <Measurement_t> &offsets) {
+    offsets.resize(currentChannelsNum);
     for (int idx = 0; idx < currentChannelsNum; idx++) {
         offsets[idx] = voltageOffsetCompensationGain*(double)(infoStruct.offset[idx]);
     }

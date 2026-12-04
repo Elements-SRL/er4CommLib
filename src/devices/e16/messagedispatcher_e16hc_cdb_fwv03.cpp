@@ -1180,7 +1180,7 @@ MessageDispatcher_e16HC_CDB_PCBV01_FWV03::MessageDispatcher_e16HC_CDB_PCBV01_FWV
     txStatus[txStatusIdx++] = 0x00; // V thresh
     txStatus[txStatusIdx++] = 0x00;
     txStatus[txStatusIdx++] = 0x00;
-    txStatus[txStatusIdx++] = 0x01; // Conditioning channel
+    txStatus[txStatusIdx++] = 0x02; // Conditioning channel (1-based)
 }
 
 ErrorCodes_t MessageDispatcher_e16HC_CDB_PCBV01_FWV03::setGpRange(uint16_t gpRangeIdx, uint16_t channelIdx, bool applyFlag) {

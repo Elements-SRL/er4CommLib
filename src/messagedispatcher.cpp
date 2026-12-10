@@ -36,6 +36,7 @@
 #include "messagedispatcher_e16hc_cdb_fwv02.h"
 #include "messagedispatcher_e16hc_cdb_fwv03.h"
 #include "messagedispatcher_e16eth.h"
+#include "messagedispatcher_e16e_el08b_fwv01.h"
 #include "messagedispatcher_el03ce_char.h"
 #include "messagedispatcher_el06b.h"
 #include "messagedispatcher_el06c.h"
@@ -138,6 +139,7 @@ static const vector <vector <uint32_t>> deviceTupleMapping = {
     {DeviceVersionE16, DeviceSubversionE16nEL08a, 1, DeviceE16nEL08a},                                              //    3, 16,  1 : e16n with EL08a
     {DeviceVersionE16, DeviceSubversionE16nEL08a, 2, DeviceE16nEL08b_FWV02},                                        //    3, 16,  2 : e16n with EL08b
     {DeviceVersionE16, DeviceSubversionE16HC_PCBV02_EL06de, 130, DeviceE16HC_PCB_V01_V01},                          //    3, 17,130 : e16HC with EL06de
+    {DeviceVersionE16, DeviceSubversionE16eArtix7PCB_V01_EL08b, 1, DeviceE16eArtix7PCB_V01_EL08b},                  //    3, 18,  1 : e16e EL08b
     {11, DeviceSubversionE2HC, 130, DeviceE2HC_V01},                                                                //   11,  1,130 : e2HC SR up to 50kHz /*! \todo FCON da eliminare, 11 è la versione del 10MHz. Dovrebbe esserci un solo device che la usa e2HC0024 */
     {DeviceVersionE2, DeviceSubversionE2HC, 130, DeviceE2HC_V01},                                                   //   12,  1,130 : e2HC SR up to 50kHz
     {DeviceVersionE2, DeviceSubversionE2HC, 131, DeviceE2HC_V02},                                                   //   12,  1,131 : e2HC
@@ -514,6 +516,10 @@ ErrorCodes_t MessageDispatcher::connectDevice(std::string deviceId, MessageDispa
 
     case DeviceE16HC_PCB_V01_V01:
         messageDispatcher = new MessageDispatcher_e16HC_PCBV01_V01(deviceId);
+        break;
+
+    case DeviceE16eArtix7PCB_V01_EL08b:
+        messageDispatcher = new MessageDispatcher_e16e_Artix7_PCBV01_EL08b_fwV01(deviceId);
         break;
 
     case DeviceE16HC_PCB_V01_EL06f_V01:

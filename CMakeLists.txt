@@ -42,6 +42,7 @@ set(LIB_SOURCES
     src/devices/e4/messagedispatcher_e4n_inputsync.cpp
     src/devices/e4/messagedispatcher_e4qc01a.cpp
     src/devices/e16/messagedispatcher_e16e.cpp
+    src/devices/e16/messagedispatcher_e16e_el08b_fwv01.cpp
     src/devices/e16/messagedispatcher_e16n.cpp
     src/devices/e16/messagedispatcher_e16n_ramps.cpp
     src/devices/e16/messagedispatcher_e16n_el08a.cpp

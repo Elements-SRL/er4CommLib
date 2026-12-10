@@ -121,6 +121,7 @@ typedef enum {
     DeviceE16HC_PCB_V00_V02,                /*!< e16HC (no DAC readout). */
     DeviceE16HC_PCB_V00_V03,                /*!< e16HC (no DAC readout), with 16 voltage offset channels. */
     DeviceE16HC_PCB_V01_V01,                /*!< e16HC with EL06de. */
+    DeviceE16eArtix7PCB_V01_EL08b,          /*!< e16e EL08b */
     DeviceE16HC_PCB_V01_EL06f_V01,          /*!< e16HC with EL06f. */
     DeviceENPREDR3_V03,                     /*!< eNPR (Legacy version for EDR3). */
     DeviceENPREDR3_V04,                     /*!< eNPR (Legacy version for EDR3). */
